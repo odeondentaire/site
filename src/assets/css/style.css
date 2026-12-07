@@ -938,3 +938,23 @@ sup { font-size: max(12px, .62em); }
 .reviewed::before { content: ""; width: 22px; height: 22px; flex: none; border-radius: 50%; background: url("/assets/img/dr-richard-dahan-portrait-480.webp") center 25% / cover, var(--stone); }
 .eyebrow sup, .press-meta sup { text-transform: lowercase; font-size: .78em; vertical-align: .5em; letter-spacing: .05em; }
 .page-hero-img img[src*="prothese-couronnes"] { object-position: 60% 62%; } .pillar-img img[src*="prothese-couronnes"] { object-position: 88% 50%; } .pillar-img img[src*="paro-curettes"] { object-position: 40% 50%; }
+
+
+/* ==========================================================================
+   Audit UX 2 (Krug / Norman) — décembre 2026
+   ========================================================================== */
+/* Liens dans le texte : visibles comme des liens (soulignés), sans toucher aux boutons ni aux liens fléchés */
+.article p a:not(.btn):not(.link-arrow), .article li a:not(.btn), .faq div a, .split-body p a:not(.btn) { color: var(--navy); text-decoration: underline; text-decoration-color: var(--brass); }
+.article p a:hover, .article li a:hover, .faq div a:hover { text-decoration-thickness: 2px; }
+/* Barre mobile : deux actions côte à côte, Appeler et Rendez-vous */
+.rdv-sticky { padding: 0 !important; gap: 0; }
+.rdv-sticky a[href] { flex: 1; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 18px 12px calc(18px + env(safe-area-inset-bottom)); color: inherit; }
+.rdv-sticky a + a { border-left: 1px solid rgba(255,255,255,.18); }
+.rdv-sticky-book { background: var(--brass-light); color: var(--navy-deep) !important; }
+/* Libellés de formulaire et intertitres lisibles */
+.field label { font-size: 14px; letter-spacing: .08em; }
+.bio-body h3.sub-title { font-size: 13px; }
+/* Bloc « appeler maintenant » (urgences) */
+.call-now { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin: 0 0 40px; padding: 22px 26px; background: var(--navy); color: var(--chalk); }
+.call-now p { color: inherit !important; margin: 0; flex: 1 1 260px; font-size: 17px; }
+.call-now .btn { background: var(--chalk); color: var(--navy-deep); border-color: var(--chalk); }
