@@ -131,10 +131,14 @@ vars.jsonLd = jsonLd.replace(/</g, "\\u003c");
 function render(tpl, extra = {}) {
   const v = { ...vars, ...extra };
   // <!--if:flag--> … <!--else--> … <!--endif:flag-->
-  tpl = tpl.replace(/<!--if:(\w+)-->([\s\S]*?)<!--endif:\1-->/g, (_, f, body) => {
-    const [yes, no = ""] = body.split("<!--else-->");
-    return flags[f] ? yes : no;
-  });
+  // (blocs imbriqués : on recommence tant qu'il en reste)
+  for (let prev; prev !== tpl; ) {
+    prev = tpl;
+    tpl = tpl.replace(/<!--if:(\w+)-->([\s\S]*?)<!--endif:\1-->/g, (_, f, body) => {
+      const [yes, no = ""] = body.split("<!--else-->");
+      return flags[f] ? yes : no;
+    });
+  }
   return tpl.replace(/\{\{(\w+)\}\}/g, (m, k) => (k in v ? v[k] : m));
 }
 
