@@ -370,6 +370,11 @@ body.has-hero .site-header:not(.is-scrolled) .btn-solid:hover { background: var(
 .article blockquote { margin: 40px 0; font-family: var(--serif); font-size: clamp(24px, 2.2vw, 32px); font-style: italic; line-height: 1.35; color: var(--navy); border-left: 1px solid var(--brass); padding-left: 28px; }
 .article figure { margin: 48px 0; }
 .article figcaption { font-size: 13px; color: var(--taupe); margin-top: 12px; }
+.article ul { margin: 0 0 1.2em; padding-left: 1.2em; list-style: disc; }
+.article li { color: #3b3f3a; margin-bottom: 10px; }
+.article .gallery { margin: 48px 0; aspect-ratio: 16 / 9; }
+.article .gallery figure { margin: 0; }
+@media (max-width: 760px) { .article .gallery { aspect-ratio: auto; } }
 .article .dropcap::first-letter { font-family: var(--serif); float: left; font-size: 88px; line-height: .8; padding: 8px 12px 0 0; color: var(--brass); }
 
 .news-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(24px, 3vw, 44px); }
