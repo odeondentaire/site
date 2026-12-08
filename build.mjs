@@ -104,7 +104,7 @@ const jsonLd = JSON.stringify({
       description: "Cabinet de chirurgie dentaire à Odéon, Paris 6ᵉ : parodontologie, implantologie et chirurgie, dentisterie esthétique, prothèse et réhabilitation, accompagnement bucco-dentaire en cancérologie.",
       url: `${config.siteUrl}/`,
       image: [`${config.siteUrl}/assets/img/facade-cabinet.jpg`, `${config.siteUrl}/assets/img/passage-du-commerce.jpg`, `${config.siteUrl}/assets/img/salle-de-soins-1.jpg`, `${config.siteUrl}/assets/img/salle-de-soins-2.jpg`, `${config.siteUrl}/assets/img/salle-de-soins-3.jpg`],
-      logo: `${config.siteUrl}/assets/img/favicon.svg`,
+      logo: `${config.siteUrl}/assets/img/logo-dent-512.png`,
       telephone: phones.map((p) => p.tel),
       email: config.email || undefined,
       address: { "@type": "PostalAddress", streetAddress: a.street, postalCode: a.postalCode, addressLocality: a.city, addressRegion: "Île-de-France", addressCountry: "FR" },

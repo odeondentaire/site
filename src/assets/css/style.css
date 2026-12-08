@@ -945,7 +945,7 @@ sup { font-size: max(12px, .62em); }
 .page-hero-img img[src*="prothese-couronnes"] { object-position: 60% 62%; } .pillar-img img[src*="prothese-couronnes"] { object-position: 88% 50%; } .pillar-img img[src*="paro-curettes"] { object-position: 40% 50%; }
 
 
-/* ==========================================================================
+/* ===================================================================
    Audit UX 2 (Krug / Norman) — décembre 2026
    ========================================================================== */
 /* Liens dans le texte : visibles comme des liens (soulignés), sans toucher aux boutons ni aux liens fléchés */
@@ -963,3 +963,8 @@ sup { font-size: max(12px, .62em); }
 .call-now { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin: 0 0 40px; padding: 22px 26px; background: var(--navy); color: var(--chalk); }
 .call-now p { color: inherit !important; margin: 0; flex: 1 1 260px; font-size: 17px; }
 .call-now .btn { background: var(--chalk); color: var(--navy-deep); border-color: var(--chalk); }
+=======
+/* Logo du cabinet (dent aquarelle) */
+.brand-mark { width: auto; height: 46px; display: block; flex: none; }
+.site-header .brand-mark { height: 42px; }
+.footer-brand .brand-mark { height: 52px; }
