@@ -98,16 +98,68 @@
     }, { once: true });
   }
 
-  // Dent 3D flottante de l'accueil (three.js, ~700 ko) : sur grand écran seulement,
-  // chargée à la première interaction pour que l'arrivée sur la page reste instantanée
-  if (document.querySelector("[data-dent-spot]") && window.innerWidth >= 700 && !calm) {
-    const start = () => {
-      ["scroll", "pointermove", "touchstart", "keydown"].forEach((t) => window.removeEventListener(t, start));
-      import("/assets/js/dent3d-v2.js")
-        .then((m) => m.mount({ mesh: "/assets/3d/dent-logo.bin", texture: "/assets/img/dent-texture.webp" }))
-        .catch(() => {});
+  // Dent 3D de l'accueil : 36 vues détourées de la vidéo du logo (un tour complet).
+  // Elle apparaît à partir de « Notre approche », passe d'un point d'ancrage à l'autre
+  // ([data-dent-spot]) derrière les textes, et tourne au rythme du défilement.
+  const spots = [...document.querySelectorAll("[data-dent-spot]")];
+  if (spots.length && window.innerWidth >= 900) {
+    const N = 36, frames = new Array(N);
+    const cv = document.createElement("canvas");
+    cv.className = "dent-flottante";
+    cv.setAttribute("aria-hidden", "true");
+    const ctx = cv.getContext("2d");
+    const H = 200, W = Math.round(H * 329 / 320), dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cv.width = W * dpr; cv.height = H * dpr;
+    cv.style.width = W + "px"; cv.style.height = H + "px";
+    let marks = [], loaded = false, queued = false, last = -1;
+    const layout = () => {
+      const sy = window.scrollY, vw = window.innerWidth;
+      marks = spots.map((el) => {
+        const r = el.getBoundingClientRect();
+        return { y: r.top + sy + r.height / 2, x: parseFloat(el.dataset.dentX || "0.85") * vw };
+      });
     };
-    ["scroll", "pointermove", "touchstart", "keydown"].forEach((t) => window.addEventListener(t, start, { once: true, passive: true }));
+    const load = () => {
+      loaded = true;
+      document.body.appendChild(cv);
+      for (let i = 0; i < N; i++) {
+        const img = new Image();
+        img.decoding = "async";
+        img.onload = () => { frames[i] = img; if (i === 0 || last === -1) draw(); };
+        img.src = `/assets/img/dent-rotation/${String(i).padStart(2, "0")}.webp`;
+      }
+    };
+    const ease = (t) => t * t * (3 - 2 * t);
+    const draw = () => {
+      queued = false;
+      const sy = window.scrollY, vh = window.innerHeight, mid = sy + vh * 0.45;
+      const first = marks[0], lastMark = marks[marks.length - 1];
+      if (!loaded && mid > first.y - vh * 1.4) load();
+      if (!loaded) return;
+      let i = 0;
+      while (i < marks.length - 2 && mid > marks[i + 1].y) i++;
+      const a = marks[i], b = marks[Math.min(i + 1, marks.length - 1)];
+      const t = b === a ? 0 : ease(Math.min(1, Math.max(0, (mid - a.y) / (b.y - a.y))));
+      const x = a.x + (b.x - a.x) * t - W / 2, y = a.y + (b.y - a.y) * t - sy - H / 2;
+      // apparition à l'approche du premier ancrage, effacement après le dernier
+      const fadeIn = Math.min(1, Math.max(0, (mid - (first.y - vh * 0.55)) / (vh * 0.35)));
+      const fadeOut = Math.max(0, 1 - Math.max(0, mid - lastMark.y) / (vh * 0.5));
+      cv.style.opacity = String(0.9 * fadeIn * fadeOut); // jamais tout à fait opaque : elle se fond dans la page
+      cv.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+      // un tour complet tous les 1 600 px défilés
+      const f = calm ? 0 : ((Math.floor(sy / (1600 / N)) % N) + N) % N;
+      if (f !== last && frames[f]) {
+        last = f;
+        ctx.clearRect(0, 0, cv.width, cv.height);
+        ctx.drawImage(frames[f], 0, 0, cv.width, cv.height);
+      }
+    };
+    const request = () => { if (!queued) { queued = true; requestAnimationFrame(draw); } };
+    layout();
+    window.addEventListener("scroll", request, { passive: true });
+    window.addEventListener("resize", () => { layout(); request(); });
+    new ResizeObserver(() => { layout(); request(); }).observe(document.body);
+    request();
   }
 
   // Formulaires (contact / demande de rendez-vous) → /api/contact (Cloudflare Pages Function + R2)
