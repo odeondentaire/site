@@ -1,17 +1,52 @@
 ---
 {"description": "Rendez-vous au cabinet Odéon Dentaire, Paris 6ᵉ (métro Odéon) avec le Dr Richard Dahan ou Lenny Dahan : bilan, urgence. Nouveaux patients bienvenus.", "image": "/assets/img/salle-de-soins-1.jpg", "fullTitle": "Rendez-vous dentiste Paris 6ᵉ | Odéon Dentaire"}
 ---
-<header class="page-head">
+<header class="page-head page-head-compact">
   <div class="wrap">
     <p class="breadcrumb"><a href="/">Accueil</a><span>/</span>Rendez-vous</p>
-    <p class="eyebrow reveal">Rendez-vous</p>
-    <h1 class="display reveal reveal-d1">Prendre <em>rendez-vous.</em></h1>
-    <p class="lede reveal reveal-d2">Première consultation, bilan, avis sur un plan de traitement ou suivi : choisissez le moyen qui vous convient.</p>
+        <h1 class="display reveal reveal-d1">Prendre <em>rendez-vous.</em></h1>
+    <p class="lede reveal reveal-d2">Première consultation, bilan, avis sur un plan de traitement ou suivi : choisissez le motif de consultation qui vous convient.</p>
   </div>
 </header>
 
-<section class="section-tight">
-  <div class="wrap contact-grid">
+<section class="section-tight rdv-section">
+  <div class="wrap contact-grid rdv-grid">
+    <div class="reveal reveal-d1">
+      <h2 class="h3" id="demande" style="margin-bottom:10px">Demande de rendez-vous</h2>
+      <p class="muted" style="margin-bottom:24px">Indiquez vos disponibilités : le secrétariat vous rappelle pour convenir d'un créneau. Cette demande ne vaut pas confirmation.</p>
+      <form class="form" data-form="rendez-vous" novalidate>
+        <div class="field full"><label for="r-motif">Motif de consultation</label>
+          <select id="r-motif" name="motif">
+            <option>Première consultation / bilan</option>
+            <option>Parodontologie</option>
+            <option>Implantologie &amp; chirurgie</option>
+            <option>Dentisterie esthétique</option>
+            <option>Prothèse &amp; réhabilitation</option>
+            <option>Accompagnement en cancérologie</option>
+            <option>Urgence / douleur</option>
+            <option>Contrôle / détartrage</option>
+          </select>
+        </div>
+        <div class="field"><label for="r-prenom">Prénom</label><input id="r-prenom" name="prenom" autocomplete="given-name" required></div>
+        <div class="field"><label for="r-nom">Nom</label><input id="r-nom" name="nom" autocomplete="family-name" required></div>
+        <div class="field"><label for="r-email">E-mail</label><input id="r-email" name="email" type="email" autocomplete="email" required></div>
+        <div class="field"><label for="r-tel">Téléphone</label><input id="r-tel" name="telephone" type="tel" autocomplete="tel" required></div>
+        <div class="field"><label for="r-praticien">Praticien</label>
+          <select id="r-praticien" name="praticien">
+            <option>Indifférent</option>
+            <option>Dr Richard Dahan</option>
+            <option>Lenny Dahan</option>
+          </select>
+        </div>
+        <div class="field full"><label for="r-dispo">Vos disponibilités</label><input id="r-dispo" name="disponibilites" placeholder="Ex. : mardi et jeudi matin, à partir de 17 h…"></div>
+        <div class="field full"><label for="r-msg">Message (facultatif)</label><textarea id="r-msg" name="message"></textarea></div>
+        <div class="hp" aria-hidden="true"><label>Ne pas remplir <input name="website" tabindex="-1" autocomplete="off"></label></div>
+        <label class="consent full"><input type="checkbox" name="consentement" value="oui" required> <span>J'accepte que mes données soient utilisées par le cabinet pour traiter ma demande de rendez-vous, conformément à la <a href="/mentions-legales#confidentialite" style="text-decoration:underline">politique de confidentialité</a>.</span></label>
+        <div class="full"><button class="btn btn-solid btn-lg" type="submit">Envoyer ma demande</button></div>
+        <p class="form-status full" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+
     <div class="reveal">
       <!--if:rdvExternal--><div class="contact-block"><h2 class="cb-title">En ligne</h2><p>Réservez directement un créneau, 24 h/24.</p><div class="btn-row" style="margin-top:20px"><a class="btn btn-solid btn-lg" href="{{rdvHref}}" target="_blank" rel="noopener">Réserver sur Doctolib</a></div></div><!--endif:rdvExternal-->
       <!--if:phone--><div class="contact-block"><h2 class="cb-title">Par téléphone<!--if:rdvInternal--> · le plus rapide<!--endif:rdvInternal--></h2><p>{{phoneLinks}}</p><p class="muted" style="font-family:var(--sans);font-size:15px;margin-top:6px">Du lundi au vendredi, de 9 h à 19 h</p></div><!--endif:phone-->
@@ -29,42 +64,6 @@
           <li>Courrier de votre médecin ou oncologue, si vous êtes adressé(e)</li>
         </ul>
       </div>
-    </div>
-
-    <div class="reveal reveal-d1">
-      <h2 class="h3" id="demande" style="margin-bottom:10px">Demande de rendez-vous</h2>
-      <p class="muted" style="margin-bottom:36px">Indiquez vos disponibilités : le secrétariat vous rappelle pour convenir d'un créneau. Cette demande ne vaut pas confirmation.</p>
-      <form class="form" data-form="rendez-vous" novalidate>
-        <div class="field"><label for="r-prenom">Prénom</label><input id="r-prenom" name="prenom" autocomplete="given-name" required></div>
-        <div class="field"><label for="r-nom">Nom</label><input id="r-nom" name="nom" autocomplete="family-name" required></div>
-        <div class="field"><label for="r-email">E-mail</label><input id="r-email" name="email" type="email" autocomplete="email" required></div>
-        <div class="field"><label for="r-tel">Téléphone</label><input id="r-tel" name="telephone" type="tel" autocomplete="tel" required></div>
-        <div class="field"><label for="r-praticien">Praticien</label>
-          <select id="r-praticien" name="praticien">
-            <option>Indifférent</option>
-            <option>Dr Richard Dahan</option>
-            <option>Lenny Dahan</option>
-          </select>
-        </div>
-        <div class="field"><label for="r-motif">Motif</label>
-          <select id="r-motif" name="motif">
-            <option>Première consultation / bilan</option>
-            <option>Parodontologie</option>
-            <option>Implantologie &amp; chirurgie</option>
-            <option>Dentisterie esthétique</option>
-            <option>Prothèse &amp; réhabilitation</option>
-            <option>Accompagnement en cancérologie</option>
-            <option>Urgence / douleur</option>
-            <option>Contrôle / détartrage</option>
-          </select>
-        </div>
-        <div class="field full"><label for="r-dispo">Vos disponibilités</label><input id="r-dispo" name="disponibilites" placeholder="Ex. : mardi et jeudi matin, à partir de 17 h…"></div>
-        <div class="field full"><label for="r-msg">Message (facultatif)</label><textarea id="r-msg" name="message"></textarea></div>
-        <div class="hp" aria-hidden="true"><label>Ne pas remplir <input name="website" tabindex="-1" autocomplete="off"></label></div>
-        <label class="consent full"><input type="checkbox" name="consentement" value="oui" required> <span>J'accepte que mes données soient utilisées par le cabinet pour traiter ma demande de rendez-vous, conformément à la <a href="/mentions-legales#confidentialite" style="text-decoration:underline">politique de confidentialité</a>.</span></label>
-        <div class="full"><button class="btn btn-solid btn-lg" type="submit">Envoyer ma demande</button></div>
-        <p class="form-status full" role="status" aria-live="polite"></p>
-      </form>
     </div>
   </div>
 </section>

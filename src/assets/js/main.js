@@ -98,6 +98,18 @@
     }, { once: true });
   }
 
+  // Dent 3D de l'accueil (three.js, 670 ko) : chargée seulement quand la section approche de l'écran
+  const dentHost = document.querySelector("[data-dent3d]");
+  if (dentHost && "IntersectionObserver" in window) {
+    const io3d = new IntersectionObserver((entries) => {
+      if (!entries[0].isIntersecting) return;
+      io3d.disconnect();
+      import("/assets/js/dent3d-v1.js").then((m) => m.mount(dentHost)).catch(() => {});
+    }, { rootMargin: "300px 0px" });
+    // Pas avant le premier défilement : l'arrivée sur la page reste instantanée
+    window.addEventListener("scroll", () => io3d.observe(dentHost), { once: true, passive: true });
+  }
+
   // Formulaires (contact / demande de rendez-vous) → /api/contact (Cloudflare Pages Function + R2)
   document.querySelectorAll("form[data-form]").forEach((form) => {
     const status = form.querySelector(".form-status");
