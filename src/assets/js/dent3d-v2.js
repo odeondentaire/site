@@ -1,5 +1,5 @@
-// Dent 3D flottante de l'accueil : une molaire modélisée (couronne à cuspides, deux racines),
-// vernie et peinte de l'aquarelle du logo. Elle passe d'un point d'ancrage à l'autre
+// Dent 3D flottante de l'accueil : la dent du logo mise en volume (silhouette exacte,
+// bords arrondis), aquarelle sur les faces, léger vernis. Elle passe d'un point d'ancrage à l'autre
 // ([data-dent-spot]) au fil du défilement, en tournant sur elle-même.
 import * as THREE from "./vendor/three.module.min.js";
 import { RoomEnvironment } from "./vendor/RoomEnvironment.js";
@@ -59,7 +59,7 @@ export async function mount({ mesh, texture }) {
   map.colorSpace = THREE.SRGBColorSpace;
   map.anisotropy = 4;
   const material = new THREE.MeshPhysicalMaterial({
-    map, roughness: 0.32, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.08, envMapIntensity: 0.9,
+    map, roughness: 0.4, metalness: 0, clearcoat: 0.6, clearcoatRoughness: 0.2, envMapIntensity: 0.7,
   });
   const tooth = new THREE.Mesh(geometry, material);
   const pivot = new THREE.Group();
@@ -95,12 +95,12 @@ export async function mount({ mesh, texture }) {
     const t = b === a ? 0 : ease(Math.min(1, Math.max(0, (mid - a.y) / (b.y - a.y))));
     const x = a.x + (b.x - a.x) * t;
     const y = a.y + (b.y - a.y) * t - sy;
-    // tours : un par segment, plus une lente rotation au repos
-    const idle = calm ? 0 : (now - t0) * 0.00025;
-    const spin = calm ? 0 : (i + t) * Math.PI * 2 * (a.turn || 1);
+    // balancement de face (le dessin du logo reste visible), une oscillation par segment
+    const idle = calm ? 0 : Math.sin((now - t0) * 0.0007) * 0.12;
+    const swing = calm ? 0 : Math.sin((i + t) * Math.PI) * 0.95 * (i % 2 ? -1 : 1);
     pivot.position.set(x, -y, 0);
-    pivot.scale.setScalar(size / 1.1);
-    pivot.rotation.set(0.18 + (calm ? 0 : 0.12 * Math.sin(spin * 0.5)), -0.5 + spin + idle, calm ? 0 : 0.08 * Math.sin(spin));
+    pivot.scale.setScalar(size / 0.84); // la dent du logo mesure ~1,68 unité de haut
+    pivot.rotation.set(0.12 + idle * 0.5, -0.35 + swing + idle, calm ? 0 : -0.06 * swing);
     // n'apparaît qu'une fois chargée, et s'efface en dessous du dernier ancrage
     const past = Math.max(0, (mid - marks[marks.length - 1].y) / vh);
     shown = Math.min(1, shown + 0.06);

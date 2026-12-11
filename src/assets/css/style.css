@@ -972,7 +972,13 @@ sup { font-size: max(12px, .62em); }
 /* ==========================================================================
    Accueil : dent 3D flottante (canvas fixe, sans interaction) et section « Notre approche »
    ========================================================================== */
-.dent-flottante { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 40; opacity: 0; transition: opacity .2s linear; }
+/* La dent passe DERRIÈRE les textes et les photos, devant les fonds de section */
+.dent-flottante { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 1; opacity: 0; transition: opacity .2s linear; }
+main .wrap { position: relative; z-index: 2; }
+.hero-card { isolation: auto; }
+.hero-card-media { z-index: 0; }
+.hero-aurora { z-index: 0; }
+.hero-card-body, .hero-figures { position: relative; z-index: 2; }
 .dent-approche { background: var(--chalk); }
 .dent-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 5vw, 80px); align-items: center; }
 .dent-spot { min-height: 340px; }

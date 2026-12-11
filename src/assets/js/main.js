@@ -104,7 +104,7 @@
     const start = () => {
       ["scroll", "pointermove", "touchstart", "keydown"].forEach((t) => window.removeEventListener(t, start));
       import("/assets/js/dent3d-v2.js")
-        .then((m) => m.mount({ mesh: "/assets/3d/molaire.bin", texture: "/assets/img/dent-texture.webp" }))
+        .then((m) => m.mount({ mesh: "/assets/3d/dent-logo.bin", texture: "/assets/img/dent-texture.webp" }))
         .catch(() => {});
     };
     ["scroll", "pointermove", "touchstart", "keydown"].forEach((t) => window.addEventListener(t, start, { once: true, passive: true }));
