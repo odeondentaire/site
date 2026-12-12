@@ -1000,3 +1000,9 @@ main .wrap { position: relative; z-index: 2; }
 @media (max-width: 900px) { .rdv-grid { grid-template-columns: 1fr; } }
 .brand .brand-mark { flex: 0 0 auto !important; width: 41px !important; height: 42px !important; max-width: none; object-fit: contain; }
 .footer-brand .brand .brand-mark { width: 50px !important; height: 52px !important; }
+.yt-embed { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: var(--navy-deep); }
+.yt-embed iframe, .yt-facade, .yt-facade img { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.yt-facade img { object-fit: cover; }
+.yt-play { position: absolute; left: 50%; top: 50%; width: 76px; height: 54px; margin: -27px 0 0 -38px; border-radius: 14px; background: var(--navy); transition: transform .3s var(--ease), background .3s; }
+.yt-play::after { content: ""; position: absolute; left: 31px; top: 15px; border-style: solid; border-width: 12px 0 12px 20px; border-color: transparent transparent transparent #fff; }
+.yt-facade:hover .yt-play, .yt-facade:focus-visible .yt-play { transform: scale(1.08); background: var(--brass); }

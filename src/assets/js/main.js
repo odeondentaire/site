@@ -203,4 +203,18 @@
       }
     });
   });
+  // Vidéos YouTube : le lecteur n'est chargé qu'au clic (youtube-nocookie.com)
+  document.querySelectorAll("[data-yt]").forEach((link) => {
+    link.addEventListener("click", (e) => {
+      e.preventDefault();
+      const frame = document.createElement("iframe");
+      frame.src = `https://www.youtube-nocookie.com/embed/${link.dataset.yt}?autoplay=1&rel=0`;
+      frame.title = link.dataset.ytTitle || "Vidéo YouTube";
+      frame.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+      frame.allowFullscreen = true;
+      frame.referrerPolicy = "strict-origin-when-cross-origin";
+      link.replaceWith(frame);
+      frame.focus();
+    });
+  });
 })();
